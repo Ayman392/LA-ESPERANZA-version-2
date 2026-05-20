@@ -1,0 +1,290 @@
+diff --git a/supabase/migrations/20260520043000_replace_demo_products.sql b/supabase/migrations/20260520043000_replace_demo_products.sql
+new file mode 100644
+index 0000000..9d8d0ef
+--- /dev/null
++++ b/supabase/migrations/20260520043000_replace_demo_products.sql
+@@ -0,0 +1,27 @@
++-- Replace the demo catalog with the LA ESPERANZA launch products.
++-- Product images use the existing PNG files in public/assets/products.
++
++DELETE FROM product_images;
++DELETE FROM reviews;
++DELETE FROM products;
++
++INSERT INTO products
++(name, slug, description, price, discounted_price, cover_image, category, gender, fragrance_notes, sizes, featured, is_active)
++VALUES
++('ZEUS', 'zeus', 'A commanding masculine fragrance crafted for leaders. Fresh citrus opens with bold spice, evolving into smoky woods and magnetic depth.', 2500, 2200, '/assets/products/zeus.png', 'Luxury', 'Men', '{"top": ["Bergamot", "Pepper"], "middle": ["Lavender", "Sichuan Pepper", "Patchouli", "Geranium"], "base": ["Ambroxan", "Cedar", "Labdanum"]}'::jsonb, '[{"size": "30ml", "price": 2200}, {"size": "50ml", "price": 3100}, {"size": "100ml", "price": 4500}]'::jsonb, true, true),
++('POSEIDON', 'poseidon', 'A refined oceanic scent balancing freshness and woody elegance. Sophisticated, timeless, and effortlessly confident.', 2600, 2300, '/assets/products/poseidon.png', 'Luxury', 'Men', '{"top": ["Grapefruit", "Lemon", "Mint", "Pink Pepper"], "middle": ["Ginger", "Nutmeg", "Jasmine"], "base": ["Incense", "Sandalwood", "Cedar", "Vetiver", "Patchouli"]}'::jsonb, '[{"size": "30ml", "price": 2300}, {"size": "50ml", "price": 3200}, {"size": "100ml", "price": 4600}]'::jsonb, true, true),
++('VENYX', 'venyx', 'A modern energetic scent blending freshness and sensual woods. Designed for ambitious men who move with purpose.', 2450, 2150, '/assets/products/venyx.png', 'Luxury', 'Men', '{"top": ["Apple", "Ginger", "Bergamot"], "middle": ["Sage", "Juniper Berries", "Geranium"], "base": ["Amberwood", "Tonka Bean", "Cedar", "Vetiver"]}'::jsonb, '[{"size": "30ml", "price": 2150}, {"size": "50ml", "price": 3050}, {"size": "100ml", "price": 4450}]'::jsonb, true, true),
++('TITAN', 'titan', 'Power, ambition, and sophistication bottled. A fruity-smoky masterpiece for dominant personalities.', 2900, 2550, '/assets/products/titan.png', 'Luxury', 'Men', '{"top": ["Pineapple", "Bergamot", "Black Currant", "Apple"], "middle": ["Birch", "Jasmine", "Rose", "Patchouli"], "base": ["Oakmoss", "Musk", "Ambergris", "Vanilla"]}'::jsonb, '[{"size": "30ml", "price": 2550}, {"size": "50ml", "price": 3450}, {"size": "100ml", "price": 4850}]'::jsonb, true, true),
++('FLAME', 'flame', 'Bold, seductive, and electrifying. A vibrant fragrance that ignites passion and masculine charisma.', 2400, 2100, '/assets/products/flame.png', 'Luxury', 'Men', '{"top": ["Mint", "Lemon", "Green Apple"], "middle": ["Tonka Bean", "Geranium", "Ambroxan"], "base": ["Vanilla", "Vetiver", "Cedar", "Oakmoss"]}'::jsonb, '[{"size": "30ml", "price": 2100}, {"size": "50ml", "price": 3000}, {"size": "100ml", "price": 4400}]'::jsonb, true, true),
++('MYST', 'myst', 'Dark, addictive, and irresistibly feminine. A bold fusion of coffee warmth and sweet floral sensuality.', 2500, 2200, '/assets/products/myst.png', 'Luxury', 'Women', '{"top": ["Pink Pepper", "Orange Blossom", "Pear"], "middle": ["Coffee", "Jasmine", "Bitter Almond"], "base": ["Vanilla", "Patchouli", "Cedarwood", "Cashmere Wood"]}'::jsonb, '[{"size": "30ml", "price": 2200}, {"size": "50ml", "price": 3100}, {"size": "100ml", "price": 4500}]'::jsonb, true, true),
++('SERA', 'sera', 'Dreamy, soft, and uplifting. A cloud of creamy sweetness wrapped in airy elegance.', 2350, 2050, '/assets/products/sera.png', 'Luxury', 'Women', '{"top": ["Lavender", "Pear", "Bergamot"], "middle": ["Coconut Cream", "Praline", "Vanilla Orchid"], "base": ["Musk", "Woody Notes"]}'::jsonb, '[{"size": "30ml", "price": 2050}, {"size": "50ml", "price": 2950}, {"size": "100ml", "price": 4350}]'::jsonb, true, true),
++('VELOUR', 'velour', 'Soft yet dangerously seductive. A luxurious contrast of white florals and dark gourmand warmth.', 2550, 2250, '/assets/products/velour.png', 'Luxury', 'Women', '{"top": ["Almond", "Coffee", "Bergamot"], "middle": ["Jasmine Sambac", "Tuberose", "Orange Blossom"], "base": ["Tonka Bean", "Cocoa", "Vanilla", "Sandalwood"]}'::jsonb, '[{"size": "30ml", "price": 2250}, {"size": "50ml", "price": 3150}, {"size": "100ml", "price": 4550}]'::jsonb, true, true),
++('LUME', 'lume', 'Radiant and feminine. A fresh floral bouquet bursting with luminous warmth and graceful elegance.', 2300, 2000, '/assets/products/lume.png', 'Luxury', 'Women', '{"top": ["Peony", "Citrus", "Mandarin"], "middle": ["Rose", "Osmanthus"], "base": ["Patchouli", "Sandalwood", "Pink Pepper"]}'::jsonb, '[{"size": "30ml", "price": 2000}, {"size": "50ml", "price": 2900}, {"size": "100ml", "price": 4300}]'::jsonb, true, true),
++('ROSEE', 'rosee', 'Elegant, romantic, and timeless. A couture floral fragrance with velvety softness and sparkling sophistication.', 2400, 2100, '/assets/products/rosee.png', 'Luxury', 'Women', '{"top": ["Bergamot", "Mandarin Orange"], "middle": ["Rose", "Peony", "Iris", "Lily-of-the-Valley"], "base": ["Musk", "Patchouli", "Vanilla"]}'::jsonb, '[{"size": "30ml", "price": 2100}, {"size": "50ml", "price": 3000}, {"size": "100ml", "price": 4400}]'::jsonb, true, true);
+diff --git a/src/lib/types.ts b/src/lib/types.ts
+index 4a4a460..7950864 100644
+--- a/src/lib/types.ts
++++ b/src/lib/types.ts
+@@ -7,7 +7,8 @@ export interface FragranceNotes {
+ 
+ export interface ProductSize {
+   size: string;
+-  stock: number;
++  price?: number;
++  stock?: number;
+ }
+ 
+ export interface Product {
+diff --git a/src/lib/utils.ts b/src/lib/utils.ts
+index 18d7633..bd3eb0b 100644
+--- a/src/lib/utils.ts
++++ b/src/lib/utils.ts
+@@ -1,7 +1,7 @@
+ // Utility helpers
+ 
+ export function formatPrice(amount: number): string {
+-  return `à§³${amount.toLocaleString('en-BD')}`;
++  return `Tk ${amount.toLocaleString('en-BD')}`;
+ }
+ 
+ export function getDiscountPercent(price: number, discounted: number): number {
+@@ -17,11 +17,12 @@ export const DELIVERY_CHARGE = 120; // BDT
+ 
+ export const CATEGORIES = [
+   { value: 'all', label: 'All' },
+-  { value: 'oriental', label: 'Oriental' },
+-  { value: 'floral', label: 'Floral' },
+-  { value: 'woody', label: 'Woody' },
+-  { value: 'fresh', label: 'Fresh' },
+-  { value: 'aquatic', label: 'Aquatic' },
++  { value: 'Luxury', label: 'Luxury' },
++  { value: 'oriental', label: 'Oriental' },
++  { value: 'floral', label: 'Floral' },
++  { value: 'woody', label: 'Woody' },
++  { value: 'fresh', label: 'Fresh' },
++  { value: 'aquatic', label: 'Aquatic' },
+ ];
+ 
+ export const GENDER_FILTERS = [
+diff --git a/tailwind.config.js b/tailwind.config.js
+index 6e03653..b3c70b6 100644
+--- a/tailwind.config.js
++++ b/tailwind.config.js
+@@ -14,6 +14,7 @@ export default {
+           'luxury-gray': '#6B7280',  // muted text
+ },
+       fontFamily: {
++        sans: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+       },
+       animation: {
+diff --git a/src/index.css b/src/index.css
+index 61b57a0..80341f2 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -12,10 +12,15 @@
+   body {
+     background-color: #F6F1E9;
+     color: #F8F5EE;
++    font-family: "Cormorant Garamond", Georgia, serif;
+     -webkit-font-smoothing: antialiased;
+     -moz-osx-font-smoothing: grayscale;
+   }
+ 
++  button, input, textarea, select {
++    font-family: inherit;
++  }
++
+   /* Custom scrollbar */
+   ::-webkit-scrollbar {
+     width: 4px;
+diff --git a/src/components/ProductCard.tsx b/src/components/ProductCard.tsx
+index 7b34a5e..3afb0be 100644
+--- a/src/components/ProductCard.tsx
++++ b/src/components/ProductCard.tsx
+@@ -15,10 +15,11 @@ export default function ProductCard({ product }: Props) {
+   const [imageError, setImageError] = useState(false);
+   const { addItem } = useCartStore();
+ 
+-  const effectivePrice = product.discounted_price ?? product.price;
+   const sizes = Array.isArray(product.sizes) ? product.sizes : [];
+   const topNotes = Array.isArray(product.fragrance_notes?.top) ? product.fragrance_notes.top : [];
+-  const defaultSize = sizes[0]?.size ?? '50ml';
++  const defaultSizeOption = sizes[0];
++  const defaultSize = defaultSizeOption?.size ?? '50ml';
++  const effectivePrice = defaultSizeOption?.price ?? product.discounted_price ?? product.price;
+   const inspiredBy = (product as any).inspired_by ?? (product as any).inspiredBy ?? '';
+ 
+   const handleAddToCart = (e: React.MouseEvent) => {
+diff --git a/src/pages/ProductDetailPage.tsx b/src/pages/ProductDetailPage.tsx
+index 6479ee1..eb44dc8 100644
+--- a/src/pages/ProductDetailPage.tsx
++++ b/src/pages/ProductDetailPage.tsx
+@@ -68,7 +68,9 @@ export default function ProductDetailPage() {
+     loadProduct();
+   }, [slug, navigate]);
+ 
+-  const effectivePrice = product?.discounted_price ?? product?.price ?? 0;
++  const basePrice = product?.discounted_price ?? product?.price ?? 0;
++  const selectedSizeOption = product?.sizes.find((option) => option.size === selectedSize);
++  const currentPrice = selectedSizeOption?.price ?? basePrice;
+ 
+   const handleAddToCart = () => {
+     if (!product) return;
+@@ -78,7 +80,7 @@ export default function ProductDetailPage() {
+       product_image: product.cover_image,
+       size: selectedSize,
+       quantity,
+-      unit_price: effectivePrice,
++      unit_price: currentPrice,
+     });
+     setToast('Added to cart successfully');
+   };
+@@ -197,10 +199,10 @@ export default function ProductDetailPage() {
+             )}
+ 
+             <div className="flex items-center gap-4">
+-              <span className="text-gold text-3xl font-light">{formatPrice(effectivePrice)}</span>
+-              {product.discounted_price && (
++              <span className="text-gold text-3xl font-light">{formatPrice(currentPrice)}</span>
++              {product.discounted_price && currentPrice === product.discounted_price && (
+                 <span className="text-luxury-gray/40 text-xl line-through">{formatPrice(product.price)}</span>
+-              )}
++              )}
+             </div>
+ 
+             <p className="text-luxury-gray text-sm leading-relaxed">{product.description}</p>
+@@ -229,22 +231,27 @@ export default function ProductDetailPage() {
+               <h3 className="text-ivory/60 text-[11px] tracking-[0.3em] uppercase mb-3">Size</h3>
+               <div className="flex items-center gap-3">
+-                {product.sizes.map(({ size, stock }) => (
++                {product.sizes.map(({ size, stock, price }) => (
+                   <button
+                     key={size}
+                     onClick={() => setSelectedSize(size)}
+                     disabled={stock === 0}
+-                    className={`px-4 py-2.5 text-xs tracking-wider border transition-all duration-200 ${
++                    className={`min-w-[92px] px-4 py-2.5 text-xs tracking-wider border transition-all duration-200 ${
+                       selectedSize === size
+                         ? 'border-gold text-gold bg-gold/10'
+                         : stock === 0
+                         ? 'border-white/[0.05] text-luxury-gray/30 cursor-not-allowed'
+                         : 'border-white/[0.12] text-luxury-gray hover:border-gold-accent/40 hover:text-gold-accent'
+                     }`}
+                   >
+-                    {size}
++                    <span className="block">{size}</span>
++                    {price && (
++                      <span className="mt-1 block text-[10px] tracking-normal opacity-75">
++                        {formatPrice(price)}
++                      </span>
++                    )}
+                   </button>
+                 ))}
+               </div>
+             </div>
+diff --git a/src/pages/AdminPage.tsx b/src/pages/AdminPage.tsx
+index 0e680de..45c9daa 100644
+--- a/src/pages/AdminPage.tsx
++++ b/src/pages/AdminPage.tsx
+@@ -27,7 +27,7 @@ const emptyForm: ProductForm = {
+   name: '', description: '', price: '', discounted_price: '',
+-  category: 'oriental', gender: 'unisex', cover_image: '',
++  category: 'Luxury', gender: 'Men', cover_image: '',
+   featured: false, top_notes: '', middle_notes: '', base_notes: '',
+-  sizes: '50ml:10',
++  sizes: '30ml:2200, 50ml:3100, 100ml:4500',
+ };
+ 
+ export default function AdminPage() {
+@@ -117,8 +117,9 @@ export default function AdminPage() {
+ 
+   const parseSizes = (sizesStr: string) =>
+     sizesStr.split(',').map((s) => {
+-      const [size, stock] = s.trim().split(':');
+-      return { size: size?.trim() ?? '', stock: parseInt(stock?.trim() ?? '10', 10) };
++      const [size, price] = s.trim().split(':');
++      const parsedPrice = parseFloat(price?.trim() ?? '');
++      return { size: size?.trim() ?? '', price: Number.isFinite(parsedPrice) ? parsedPrice : 0 };
+     });
+ 
+   const handleSaveProduct = async (e: React.FormEvent) => {
+@@ -181,7 +182,7 @@ export default function AdminPage() {
+       top_notes: product.fragrance_notes.top.join(', '),
+       middle_notes: product.fragrance_notes.middle.join(', '),
+       base_notes: product.fragrance_notes.base.join(', '),
+-      sizes: product.sizes.map((s) => `${s.size}:${s.stock}`).join(', '),
++      sizes: product.sizes.map((s) => `${s.size}:${s.price ?? s.stock ?? ''}`).join(', '),
+     });
+     setShowForm(true);
+   };
+@@ -450,7 +452,7 @@ export default function AdminPage() {
+                     onChange={handleFormChange}
+                     className="w-full bg-luxury-card border border-white/[0.1] text-ivory text-sm px-4 py-3 focus:outline-none focus:border-gold/40 transition-colors"
+                   >
+-                    {['oriental', 'floral', 'woody', 'fresh', 'aquatic'].map((c) => (
++                    {['Luxury', 'oriental', 'floral', 'woody', 'fresh', 'aquatic'].map((c) => (
+                       <option key={c} value={c} className="bg-luxury-card">{c}</option>
+                     ))}
+                   </select>
+@@ -466,7 +468,7 @@ export default function AdminPage() {
+                     value={form.gender}
+                     onChange={handleFormChange}
+                     className="w-full bg-luxury-card border border-white/[0.1] text-ivory text-sm px-4 py-3 focus:outline-none focus:border-gold/40 transition-colors"
+                   >
+-                    {['men', 'women', 'unisex'].map((g) => (
++                    {['Men', 'Women', 'Unisex'].map((g) => (
+                       <option key={g} value={g} className="bg-luxury-card">{g}</option>
+                     ))}
+                   </select>
+@@ -480,7 +482,7 @@ export default function AdminPage() {
+                 { name: 'top_notes', label: 'Top Notes (comma separated)' },
+                 { name: 'middle_notes', label: 'Middle Notes (comma separated)' },
+                 { name: 'base_notes', label: 'Base Notes (comma separated)' },
+-                { name: 'sizes', label: 'Sizes (e.g. 30ml:25, 50ml:18, 100ml:10)' },
++                { name: 'sizes', label: 'Sizes and prices (e.g. 30ml:2200, 50ml:3100, 100ml:4500)' },
+               ].map(({ name, label }) => (
+                 <div key={name}>
+                   <label className="text-luxury-gray text-xs tracking-wider block mb-2 uppercase">{label}</label>
+diff --git a/src/pages/HomePage.tsx b/src/pages/HomePage.tsx
+index e8b15ad..835c5b7 100644
+--- a/src/pages/HomePage.tsx
++++ b/src/pages/HomePage.tsx
+@@ -57,17 +57,17 @@ useEffect(() => {
+       name: 'Nadia Rahman',
+       role: 'Fashion Designer',
+       rating: 5,
+-      comment: 'Oud Noir Intense is absolutely divine. The longevity is incredible â€” I still get compliments 12 hours later.',
++      comment: 'MYST is dark, elegant, and beautifully feminine. The coffee-floral warmth feels premium from the first spray.',
+     },
+     {
+       name: 'Arif Hossain',
+       role: 'Entrepreneur',
+       rating: 5,
+-      comment: 'Black Amber Elite has become my signature scent. Nothing comes close to the sophistication of LA ESPERANZA.',
++      comment: 'ZEUS has become my daily power scent. It feels bold, polished, and far more expensive than the price.',
+     },
+     {
+       name: 'Priya Sharma',
+       role: 'Lifestyle Blogger',
+       rating: 5,
+-      comment: 'The packaging alone is art. Rose de Minuit is ethereal â€” floral but not overwhelming. Pure luxury.',
++      comment: 'ROSEE is romantic without being heavy. The soft rose and musk dry-down is exactly my style.',
+     },
+   ];
+diff --git a/src/components/Footer.tsx b/src/components/Footer.tsx
+index 9289462..fb8d225 100644
+--- a/src/components/Footer.tsx
++++ b/src/components/Footer.tsx
+@@ -55,7 +55,7 @@ export default function Footer() {
+           <div>
+             <h4 className="text-ivory text-xs tracking-[0.25em] uppercase mb-6">Fragrances</h4>
+             <ul className="space-y-3">
+-              {['Oriental', 'Floral', 'Woody', 'Fresh', 'Aquatic', 'Unisex'].map((cat) => (
++              {['Luxury'].map((cat) => (
+                 <li key={cat}>
+                   <Link
+                     to={`/products?category=${cat.toLowerCase()}`}
